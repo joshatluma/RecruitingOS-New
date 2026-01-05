@@ -38,6 +38,13 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
       }
+      @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      .animate-shimmer {
+        animation: shimmer 2s infinite linear;
+      }
     </style>
   <script type="importmap">
 {
@@ -53,5 +60,6 @@
 </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>

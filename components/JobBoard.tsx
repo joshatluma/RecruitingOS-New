@@ -616,14 +616,24 @@ const JobBoard: React.FC = () => {
           {/* MAIN JOB LIST */}
           <div className="lg:col-span-9 min-h-[500px]">
             {isLoading ? (
-              <div className="space-y-12 opacity-50">
-                  {[1, 2].map((i) => (
-                      <div key={i} className="animate-pulse">
-                          <div className="h-px bg-gray-300 w-full mb-6"></div>
-                          <div className="space-y-4">
-                              <div className="h-8 bg-gray-200 w-1/3 rounded"></div>
-                              <div className="h-6 bg-gray-200 w-2/3 rounded"></div>
+              <div className="space-y-8">
+                  {[1, 2, 3].map((group) => (
+                      <div key={group} className="space-y-4">
+                          {/* Department header skeleton */}
+                          <div className="flex items-end justify-between border-b border-gray-200 pb-4">
+                            <div className="h-7 w-32 bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded animate-shimmer bg-[length:200%_100%]"></div>
+                            <div className="h-4 w-20 bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded animate-shimmer bg-[length:200%_100%]"></div>
                           </div>
+                          {/* Job row skeletons */}
+                          {[1, 2, 3].map((row) => (
+                            <div key={row} className="py-4 border-b border-gray-100 flex justify-between items-center" style={{ animationDelay: `${row * 0.1}s` }}>
+                              <div className="space-y-2 flex-1">
+                                <div className="h-5 w-2/3 bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 rounded animate-shimmer bg-[length:200%_100%]"></div>
+                                <div className="h-4 w-1/3 bg-gradient-to-r from-gray-100 via-gray-50 to-gray-100 rounded animate-shimmer bg-[length:200%_100%]"></div>
+                              </div>
+                              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 animate-shimmer bg-[length:200%_100%]"></div>
+                            </div>
+                          ))}
                       </div>
                   ))}
               </div>
@@ -652,8 +662,8 @@ const JobBoard: React.FC = () => {
                   </div>
                   
                   <div className="flex flex-col">
-                    {(jobs as Job[]).map(job => (
-                      <JobRow key={job.id} job={job} />
+                    {(jobs as Job[]).map((job, jobIndex) => (
+                      <JobRow key={job.id} job={job} index={jobIndex} />
                     ))}
                   </div>
                 </div>
